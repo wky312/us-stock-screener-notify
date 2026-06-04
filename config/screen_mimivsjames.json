@@ -1,0 +1,19 @@
+{
+  "_comment": "MimivsJames 篩選器 → TradingView scanner.tradingview.com/america/scan filter。只含 MimivsJames 中有實際填值（生效）的條件；value=null 的佔位條件（Change/PE/EPS成長/殖利率/ROE/Beta/財報日）已略去。",
+  "market": "america",
+  "filter": [
+    {"left": "is_primary", "operation": "equal", "right": true},
+    {"left": "close", "operation": "egreater", "right": 15},
+    {"left": "market_cap_basic", "operation": "egreater", "right": 2000000000},
+    {"left": "Perf.3M", "operation": "greater", "right": 20},
+    {"left": "average_volume_30d_calc", "operation": "greater", "right": 1000000},
+    {"left": "SMA20", "operation": "less", "right": "close"},
+    {"left": "SMA50", "operation": "less", "right": "close"},
+    {"left": "SMA150", "operation": "less", "right": "close"},
+    {"left": "SMA200", "operation": "less", "right": "close"},
+    {"left": "sector", "operation": "in_range", "right": ["Electronic Technology", "Health Technology", "Technology Services"]}
+  ],
+  "columns": ["name", "description", "sector", "Perf.3M", "close", "high", "low", "average_volume_30d_calc"],
+  "sort": {"sortBy": "Perf.3M", "sortOrder": "desc"},
+  "range": [0, 500]
+}
