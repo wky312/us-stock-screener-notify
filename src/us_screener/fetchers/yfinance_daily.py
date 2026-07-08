@@ -125,6 +125,10 @@ def fetch_yf_two_days(
             except Exception:
                 continue
 
+            # yfinance 偶爾對部分失敗 / 下市 ticker 回不完整欄位（缺 Close），
+            # 或 sub 退化成 Series；沒有 Close 欄就跳過該檔，不要讓整場 crash。
+            if not isinstance(sub, pd.DataFrame) or "Close" not in sub.columns:
+                continue
             sub = sub.dropna(subset=["Close"])
             if len(sub) < 2:
                 continue
